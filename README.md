@@ -13,7 +13,7 @@ The final model, V3, achieved:
 
 - **Overall validation accuracy:** 99.33 %
 
-- ** accuracy:** 100 %
+- **accuracy:** 100 %
 
 - **Medium accuracy:** 100 %
 
