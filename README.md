@@ -1,6 +1,29 @@
 # Arithmetic Reasoning with LoRA and GRPO
 
 **NYU Tandon | ECE-GY 7123 Deep Learning | Fall 2026 | Project 2**
+## Project Summary
+
+This project looks at how supervised fine‑tuning (SFT). Group Relative Policy Optimization (GRPO) can make Qwen2.5‑0.5B‑Instruct better at arithmetic reasoning, while keeping the number of trainable parameters to only one million.
+
+The method uses Low‑Rank Adaptation (LoRA), structured arithmetic reasoning and reinforcement learning with rewards. Through a series of experiments, the validation accuracy grew from 46.67 % to 99.33 %.
+
+The final model, V3, achieved:
+
+- **Public Kaggle score:** 0.98888
+
+- **Overall validation accuracy:** 99.33 %
+
+- ** accuracy:** 100 %
+
+- **Medium accuracy:** 100 %
+
+- **Hard accuracy:** 98 %
+
+- **Trainable parameters:** 946,176
+
+- **Training hardware:** NVIDIA Tesla T4
+
+The biggest boost came from reasoning supervision. After that, GRPO training kept the accuracy of the SFT checkpoint. The repository holds the training pipeline, experimental results, model checkpoints, figures and instructions to reproduce the submission.
 
 This repository documents our V1 through V3 experiments on the course arithmetic reasoning dataset using Qwen2.5-0.5B-Instruct. V3 is the chosen candidate. The repository keeps the checkpoint and the exact inference script unchanged.
 
