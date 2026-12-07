@@ -1,0 +1,24 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 103.60005894599999,
+  "peak_allocated_gib": 2.194431781768799,
+  "gpu": "Tesla T4",
+  "mode": "sft",
+  "optimizer_steps": 114,
+  "config": {
+    "mode": "sft",
+    "output": "runs/sft",
+    "init_adapter": null,
+    "resume": null,
+    "rank": 14,
+    "seed": 42,
+    "lr": 0.0001,
+    "epochs": 2.0,
+    "steps": 0,
+    "group": 8,
+    "temperature": 0.9,
+    "beta": 0.01,
+    "reward": "shaped",
+    "save_every": 150
+  }
+}

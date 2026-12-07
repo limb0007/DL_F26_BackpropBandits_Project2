@@ -1,0 +1,112 @@
+[
+  {
+    "name": "base",
+    "adapter": null,
+    "eligible": false,
+    "predictions": "predictions/base.csv",
+    "all": 0.4666666666666667,
+    "easy": 0.95,
+    "medium": 0.42,
+    "hard": 0.03,
+    "format_valid": 0.9933333333333333
+  },
+  {
+    "name": "baseline",
+    "adapter": "runs/baseline/adapter",
+    "eligible": true,
+    "predictions": "predictions/baseline.csv",
+    "all": 0.47,
+    "easy": 0.96,
+    "medium": 0.43,
+    "hard": 0.02,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft",
+    "adapter": "runs/sft/adapter",
+    "eligible": false,
+    "predictions": "predictions/sft.csv",
+    "all": 0.55,
+    "easy": 0.98,
+    "medium": 0.62,
+    "hard": 0.05,
+    "format_valid": 1.0
+  },
+  {
+    "name": "exact_150",
+    "adapter": "runs/exact/adapter",
+    "eligible": true,
+    "predictions": "predictions/exact_150.csv",
+    "all": 0.5333333333333333,
+    "easy": 0.98,
+    "medium": 0.58,
+    "hard": 0.04,
+    "format_valid": 1.0
+  },
+  {
+    "name": "shaped_150",
+    "adapter": "runs/shaped/checkpoint-150",
+    "eligible": true,
+    "predictions": "predictions/shaped_150.csv",
+    "all": 0.5366666666666666,
+    "easy": 0.98,
+    "medium": 0.57,
+    "hard": 0.06,
+    "format_valid": 1.0
+  },
+  {
+    "name": "shaped_300",
+    "adapter": "runs/shaped/checkpoint-300",
+    "eligible": true,
+    "predictions": "predictions/shaped_300.csv",
+    "all": 0.55,
+    "easy": 0.99,
+    "medium": 0.6,
+    "hard": 0.06,
+    "format_valid": 1.0
+  },
+  {
+    "name": "shaped_450",
+    "adapter": "runs/shaped/checkpoint-450",
+    "eligible": true,
+    "predictions": "predictions/shaped_450.csv",
+    "all": 0.55,
+    "easy": 0.99,
+    "medium": 0.61,
+    "hard": 0.05,
+    "format_valid": 1.0
+  },
+  {
+    "name": "shaped_600",
+    "adapter": "runs/shaped/checkpoint-600",
+    "eligible": true,
+    "predictions": "predictions/shaped_600.csv",
+    "all": 0.54,
+    "easy": 0.98,
+    "medium": 0.6,
+    "hard": 0.04,
+    "format_valid": 1.0
+  },
+  {
+    "name": "shaped_750",
+    "adapter": "runs/shaped/checkpoint-750",
+    "eligible": true,
+    "predictions": "predictions/shaped_750.csv",
+    "all": 0.5666666666666667,
+    "easy": 0.98,
+    "medium": 0.66,
+    "hard": 0.06,
+    "format_valid": 1.0
+  },
+  {
+    "name": "shaped_900",
+    "adapter": "runs/shaped/checkpoint-900",
+    "eligible": true,
+    "predictions": "predictions/shaped_900.csv",
+    "all": 0.5733333333333334,
+    "easy": 0.98,
+    "medium": 0.65,
+    "hard": 0.09,
+    "format_valid": 1.0
+  }
+]

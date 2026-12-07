@@ -1,0 +1,24 @@
+{
+  "v1": {
+    "code_archive": "project2_code.zip",
+    "results_archive": "project2_results.zip",
+    "code_archive_sha256": "6e2287b9f3d8500c46a2c914fd35636bfa202e16db671b4e7c999f344e924382",
+    "results_archive_sha256": "78362cc90841fd3f67f49873f43a1d4c1745aab98cfab7b973175d58143257a5"
+  },
+  "v2": {
+    "code_archive": "project2_v2_code.zip",
+    "results_archive": "project2_v2_results.zip",
+    "code_archive_sha256": "174aab61e1d634474eba64c2108dee28f2010b2a00f5a345664d8b2fb8092ae0",
+    "results_archive_sha256": "c6d22ccbd07df84596149cd40f6b5e4d75ded2933ab78ad2b8de9f8824d43b70"
+  },
+  "v3": {
+    "code_archive": "project2_v3_code.zip",
+    "results_archive": "project2_v3_results.zip",
+    "code_archive_sha256": "c5aafc782d46daf7c401b2fc32f77385fde09f3392bd582d58a6390cb5fcfb36",
+    "results_archive_sha256": "28c7d302713859da1a929c7ef87ea9318bd9e51bf6d06cd10e0a17de321670df"
+  },
+  "final_adapter_sha256": "6a87775a39cdd6d5b8aa00eb75da214487a2774e46c1c9790daa1ea10c32fa19",
+  "submission_sha256": "49346342207639aff1b1c6ab7ade7cd88c611eab8c1c1b526bcbab31fcdbc5f5",
+  "official_parser_sha256": "2230f95ef6b24b0a17a1f07a4ece3fb43585f52d354d0ee8ac76fca83982e9db",
+  "final_adapter_tensor_parameters": 946176
+}

@@ -1,0 +1,10 @@
+{
+  "name": "grpo_exact_checkpoint-200",
+  "adapter": "runs/grpo_exact/checkpoint-200",
+  "stage": "grpo",
+  "all": 0.9866666666666667,
+  "easy": 1.0,
+  "medium": 1.0,
+  "hard": 0.96,
+  "format_valid": 1.0
+}

@@ -1,0 +1,24 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 8.426583530000016,
+  "gpu": "Tesla T4",
+  "peak_allocated_gib": 2.524050712585449,
+  "optimizer_steps": 5,
+  "config": {
+    "mode": "sft",
+    "output": "runs/smoke_sft",
+    "init_adapter": "v2_adapter",
+    "resume": null,
+    "layout": "broad",
+    "targets": "worked",
+    "epochs": 12,
+    "steps": 5,
+    "lr": 5e-05,
+    "seed": 42,
+    "save_every": 150,
+    "reward": "dense",
+    "temperature": 0.8,
+    "beta": 0.02,
+    "approved_worked_annotations": true
+  }
+}

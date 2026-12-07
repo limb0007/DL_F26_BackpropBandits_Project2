@@ -1,0 +1,30 @@
+[
+  {
+    "train_runtime": 25.4159,
+    "train_samples_per_second": 3.148,
+    "train_steps_per_second": 0.197,
+    "total_flos": 0.0,
+    "train_loss": 0.009045345336198806,
+    "num_tokens": 12888.0,
+    "completions/mean_length": 55.1,
+    "completions/min_length": 42.8,
+    "completions/max_length": 67.4,
+    "completions/clipped_ratio": 0.0,
+    "completions/mean_terminated_length": 55.1,
+    "completions/min_terminated_length": 42.8,
+    "completions/max_terminated_length": 67.4,
+    "rewards/arithmetic_reward/mean": 1.0,
+    "rewards/arithmetic_reward/std": 0.0,
+    "reward": 1.0,
+    "reward_std": 0.0,
+    "frac_reward_zero_std": 1.0,
+    "kl": 0.4546897500753403,
+    "clip_ratio/low_mean": 0.0,
+    "clip_ratio/low_min": 0.0,
+    "clip_ratio/high_mean": 0.0,
+    "clip_ratio/high_max": 0.0,
+    "clip_ratio/region_mean": 0.0,
+    "epoch": 0.0022222222222222222,
+    "step": 5
+  }
+]

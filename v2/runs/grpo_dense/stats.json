@@ -1,0 +1,23 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 1272.3571960589989,
+  "gpu": "Tesla T4",
+  "peak_allocated_gib": 1.6284775733947754,
+  "optimizer_steps": 300,
+  "config": {
+    "mode": "grpo",
+    "output": "runs/grpo_dense",
+    "init_adapter": "runs/sft_qv/adapter",
+    "resume": null,
+    "layout": "broad",
+    "targets": "worked",
+    "epochs": 12,
+    "steps": 300,
+    "lr": 1e-05,
+    "seed": 42,
+    "save_every": 100,
+    "reward": "dense",
+    "temperature": 0.8,
+    "beta": 0.02
+  }
+}

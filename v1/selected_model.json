@@ -1,0 +1,11 @@
+{
+  "name": "shaped_900",
+  "adapter": "runs/shaped/checkpoint-900",
+  "eligible": true,
+  "predictions": "predictions/shaped_900.csv",
+  "all": 0.5733333333333334,
+  "easy": 0.98,
+  "medium": 0.65,
+  "hard": 0.09,
+  "format_valid": 1.0
+}

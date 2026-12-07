@@ -1,0 +1,15 @@
+**/__pycache__/
+**/.ipynb_checkpoints/
+.venv/
+.env
+reproduction_packages/
+**/train.csv
+**/validation.csv
+**/test.csv
+**/sample_submission.csv
+**/checkpoint-*/
+**/optimizer.pt
+**/scheduler.pt
+**/rng_state.pth
+**/trainer_state.json
+.DS_Store

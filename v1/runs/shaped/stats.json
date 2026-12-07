@@ -1,0 +1,24 @@
+{
+  "trainable_parameters": 946176,
+  "seconds": 1333.745170251,
+  "peak_allocated_gib": 1.419172763824463,
+  "gpu": "Tesla T4",
+  "mode": "grpo",
+  "optimizer_steps": 900,
+  "config": {
+    "mode": "grpo",
+    "output": "runs/shaped",
+    "init_adapter": "runs/sft/adapter",
+    "resume": null,
+    "rank": 14,
+    "seed": 42,
+    "lr": 2e-05,
+    "epochs": 2,
+    "steps": 900,
+    "group": 8,
+    "temperature": 0.9,
+    "beta": 0.01,
+    "reward": "shaped",
+    "save_every": 150
+  }
+}

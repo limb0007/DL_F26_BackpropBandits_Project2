@@ -1,0 +1,152 @@
+[
+  {
+    "name": "base_v2",
+    "adapter": null,
+    "stage": "base",
+    "all": 0.4166666666666667,
+    "easy": 0.84,
+    "medium": 0.39,
+    "hard": 0.02,
+    "format_valid": 0.94
+  },
+  {
+    "name": "sft_broad_e3",
+    "adapter": "runs/sft_broad/checkpoint-339",
+    "stage": "sft",
+    "all": 0.9566666666666667,
+    "easy": 0.99,
+    "medium": 1.0,
+    "hard": 0.88,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_broad_e6",
+    "adapter": "runs/sft_broad/checkpoint-678",
+    "stage": "sft",
+    "all": 0.97,
+    "easy": 0.99,
+    "medium": 1.0,
+    "hard": 0.92,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_broad_e9",
+    "adapter": "runs/sft_broad/checkpoint-1017",
+    "stage": "sft",
+    "all": 0.9766666666666667,
+    "easy": 0.99,
+    "medium": 1.0,
+    "hard": 0.94,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_broad_final",
+    "adapter": "runs/sft_broad/adapter",
+    "stage": "sft",
+    "all": 0.9766666666666667,
+    "easy": 0.99,
+    "medium": 1.0,
+    "hard": 0.94,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_qv_e3",
+    "adapter": "runs/sft_qv/checkpoint-339",
+    "stage": "sft",
+    "all": 0.9633333333333334,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.89,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_qv_e6",
+    "adapter": "runs/sft_qv/checkpoint-678",
+    "stage": "sft",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_qv_e9",
+    "adapter": "runs/sft_qv/checkpoint-1017",
+    "stage": "sft",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "format_valid": 1.0
+  },
+  {
+    "name": "sft_qv_final",
+    "adapter": "runs/sft_qv/adapter",
+    "stage": "sft",
+    "all": 0.9866666666666667,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.96,
+    "format_valid": 1.0
+  },
+  {
+    "name": "grpo_exact_checkpoint-100",
+    "adapter": "runs/grpo_exact/checkpoint-100",
+    "stage": "grpo",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "format_valid": 1.0
+  },
+  {
+    "name": "grpo_exact_checkpoint-200",
+    "adapter": "runs/grpo_exact/checkpoint-200",
+    "stage": "grpo",
+    "all": 0.9866666666666667,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.96,
+    "format_valid": 1.0
+  },
+  {
+    "name": "grpo_exact_checkpoint-300",
+    "adapter": "runs/grpo_exact/checkpoint-300",
+    "stage": "grpo",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "format_valid": 1.0
+  },
+  {
+    "name": "grpo_dense_checkpoint-100",
+    "adapter": "runs/grpo_dense/checkpoint-100",
+    "stage": "grpo",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "format_valid": 1.0
+  },
+  {
+    "name": "grpo_dense_checkpoint-200",
+    "adapter": "runs/grpo_dense/checkpoint-200",
+    "stage": "grpo",
+    "all": 0.9866666666666667,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.96,
+    "format_valid": 1.0
+  },
+  {
+    "name": "grpo_dense_checkpoint-300",
+    "adapter": "runs/grpo_dense/checkpoint-300",
+    "stage": "grpo",
+    "all": 0.9833333333333333,
+    "easy": 1.0,
+    "medium": 1.0,
+    "hard": 0.95,
+    "format_valid": 1.0
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "grpo_v3_checkpoint-50",
+  "stage": "grpo",
+  "prompt": "v3",
+  "adapter": "runs/grpo/checkpoint-50",
+  "all": 0.9933333333333333,
+  "easy": 1.0,
+  "medium": 1.0,
+  "hard": 0.98,
+  "format_valid": 1.0
+}
