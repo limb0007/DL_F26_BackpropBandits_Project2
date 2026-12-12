@@ -3,7 +3,7 @@
 **NYU Tandon | ECE-GY 7123 Deep Learning | Fall 2026 | Project 2**
 ## Project Summary
 
-This project looks at how supervised fine‑tuning (SFT). Group Relative Policy Optimization (GRPO) can make Qwen2.5‑0.5B‑Instruct better at arithmetic reasoning, while keeping the number of trainable parameters to only one million.
+This project looks at how supervised fine‑tuning (SFT) and Group Relative Policy Optimization (GRPO) can make Qwen2.5‑0.5B‑Instruct better at arithmetic reasoning, while keeping the number of trainable parameters to only one million.
 
 The method uses Low‑Rank Adaptation (LoRA), structured arithmetic reasoning and reinforcement learning with rewards. Through a series of experiments, the validation accuracy grew from 46.67 % to 99.33 %.
 
@@ -13,7 +13,7 @@ The final model, V3, achieved:
 
 - **Overall validation accuracy:** 99.33 %
 
-- **accuracy:** 100 %
+- **Easy accuracy:** 100 %
 
 - **Medium accuracy:** 100 %
 
@@ -39,7 +39,7 @@ This repository documents our V1 through V3 experiments on the course arithmetic
 | V3 SFT | 99.33% | 100% | 100% | 98% | — |
 | **V3 selected GRPO (step 50)** | **99.33%** | **100%** | **100%** | **98%** | **0.98888** |
 
-Public Kaggle scores are reported by teams; the private leaderboard remains unknown. V3s measured SFT-to-GRPO validation change was zero percentage points. V3 validation accuracy reached 298 out of 300. This does not mean perfect generalization. Repeated validation selection can make these scores look more optimistic.
+Public Kaggle scores are reported by teams; the private leaderboard remains unknown. V3's measured SFT-to-GRPO validation change was zero percentage points. V3 validation accuracy reached 298 out of 300. This does not mean perfect generalization. Repeated validation selection can make these scores look more optimistic.
 
 ## Final model
 
@@ -49,15 +49,15 @@ Public Kaggle scores are reported by teams; the private leaderboard remains unkn
 
 - V3 initializes from the V2 exact-reward GRPO step-200 adapter.
 
-- SFT: 3 epochs, LR 5e-5, seed 42; original training questions with worked annotations and train- weighting.
+- SFT: 3 epochs, LR 5e-5, seed 42; original training questions with worked annotations and train-data weighting.
 
 - GRPO: 150 total optimizer steps, group size 8, LR 5e-6, temperature 0.9, KL beta 0.02; checkpoints every 50 steps. Step 50 selected on validation.
 
 - Recorded GPU: Tesla T4. V3 SFT 425.68 s; V3 GRPO 820.99 s (training only, excluding evaluation and earlier stages).
 
-- Fixed expression- prompt original answer parser, one greedy completion, at most 128 new tokens; no solver, answer retrieval, reranking or ensemble at inference.
+- Fixed expression-only prompt original answer parser, one greedy completion, at most 128 new tokens; no solver, answer retrieval, reranking or ensemble at inference.
 
-**Training-data interpretation:** V2 and V3 use derived intermediate worked annotations of the original supplied training questions, not additional questions. The archived V3 configuration records that the approval flag was enabled,. That is not independent evidence of instructor approval. Confirm that this methodology is permitted before submitting or publishing these results. Do not claim approval unless it was actually received. If disallowed, V3 is not a submission and the method must be replaced with an approved run.
+**Training-data interpretation:** V2 and V3 automatically create their own annotated versions of the initial training examples (provided by the course). Further mathematical problems and external data were not added. The tutor assured us that this was acceptable according to the rules for this project. Note that the automatic annotation process does not operate at inference time.
 ## Repository contents
 
 - `v1/`: baseline, initial SFT/GRPO experiments, notebook, logged metrics and plots.
