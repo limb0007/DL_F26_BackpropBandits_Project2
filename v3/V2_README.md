@@ -1,19 +1,27 @@
 # Project 2 V2 — reasoning-oriented SFT + GRPO
 
-Run `project2_v2_colab.ipynb` with a T4/L4/A100 GPU and upload `project2_v2_code.zip` when requested. Use a fresh Colab runtime. Optional Drive persistence keeps checkpoints across disconnections; if changing experiment settings use a different work directory. Run cells in order. V1 results are preserved separately; we do not rerun the baseline unless needed.
+Run `project2_v2_colab.ipynb` with a T4/L4/A100 GPU and upload `project2_v2_code.zip` when requested. Use a fresh Colab runtime. Optional Drive persistence keeps checkpoints across disconnections; if changing experiment settings, use a different work directory. Run cells in order. V1 results are preserved separately; we do not rerun the baseline unless needed.
 
 ## Method and compliance
-- Base:Qwen/Qwen2.5-0.5B-Instruct (frozen). Only LoRA applied. Large scale (rank 4) for q, k, v and o; gate, up and down layers (rank 1) (total ~955,392 parameters). Compare q and v (rank 14) (~946,176). Must verify maximum run time. 
-- Only 1800 base (original) examples are used to train SFT. The ‘worked’ annotation type adds (offline) intermediate digit-based sub expressions to the original input – the solution is then taken from a given output label. No additional queries, labels or data are used.
-- **Interpretation to confirm with instructor if uncertain:** Modifications to the initial training set can be made and these are allowed according to the rules for this project. Training data and associated annotations are not brought into or used for making predictions. Predictions are solely made using the modified model.
-- SFT trains two layouts separately, never combines adapters. A fixed expression-only prompt is shared by SFT, GRPO, and inference. Checkpoints selected using validation only. Default 12 epochs per layout with checkpoints evaluated at 3, 6, 9, final.
-- GRPO starts from best SFT checkpoint, uses only original training rows, repeated by training difficulty (1:2:3). Exact vs dense reward is a controlled comparison with matched steps, seed, sampling and optimizer settings. Select a GRPO checkpoint by validation exact-match (overall, then hard, then medium as fixed tie break). Do not use public leaderboard to tune individual predictions.
-- One greedy completion per test question, fixed prompt, official parser unchanged, 128 new tokens at most. No calculator, code execution, external LLM, answer retrieval, reranking, or ensemble at inference. Invalid responses retain the official sentinel; no fabricated answers. Exact inference command: `python inference_v2.py --data test.csv --adapter final_adapter --output submission_v2.csv`.
-- GPU smoke tests, actual training and numerical results must be verified in Colab. This package has passed local syntax, parameter arithmetic and training-trace consistency checks only.
+
+- Base: Qwen/Qwen2.5-0.5B-Instruct (frozen). Only LoRA is applied. Broad configuration with rank 4 for q, k, v and o projections, and rank 1 for gate, up and down projections (955,392 expected trainable parameters). Comparison configuration with rank 14 for q and v projections (946,176 expected trainable parameters). The number of trainable parameters must be verified at runtime and must not exceed 1 million.
+
+- Only 1,800 original training examples are used to train SFT. The `worked` annotation type adds offline intermediate digit-based sub-expressions to the original expression, while the final answer is taken from the supplied output label. No additional questions, external labels or external datasets are used.
+
+- Worked annotations are derived exclusively from the original training expressions and their supplied answers. Training data and associated annotations are not accessed during inference. Predictions are solely generated using the adapted model. The use of intermediate worked annotations is subject to the instructor's interpretation of the project guidelines.
+
+- SFT trains two layouts separately and never combines adapters. A fixed expression-only prompt is shared by SFT, GRPO and inference. Checkpoints are selected using validation only. The default configuration uses 12 epochs per layout, with checkpoints evaluated at epochs 3, 6, 9 and 12.
+
+- GRPO begins from the best SFT checkpoint. Only original training examples are used, repeated according to three levels of training difficulty (1:2:3). Exact and dense rewards are compared using identical experimental conditions, including training steps, seed, sampling and optimizer settings. A GRPO checkpoint is selected based on its validation exact-match performance, with overall performance as the primary criterion and ties broken first by hard and then medium performance. The public leaderboard is not used to optimize individual predictions.
+
+- One greedy completion per question. Fixed prompt. Unchanged official parser. Maximum of 128 new tokens. No calculator, code execution, external LLMs, answer retrieval, reranking or ensembling at inference. Only a single adapted model is used. Responses that do not conform to the specifications retain the official parser's sentinel value. Fabricated answers are not created. The generated response ends with a separate `FINAL:` line followed by the integer answer. The submission CSV contains the columns `id` and `answer`. The exact inference command is:
+
+  `python inference_v2.py --data test.csv --adapter final_adapter --output submission_v2.csv`
+
+- GPU smoke tests, training and numerical results must be verified in Colab. Only local checks, including syntax, parameter calculations and training-trace consistency, have been performed on this package.
 
 ## References / attribution
-- Course-provided Project 2 starter (`baseline.py`, `reward.py`, requirements) retained verbatim. V1 SFT helper retained from prior ChatGPT-assisted code. New V2 scripts generated with OpenAI ChatGPT (December 4, 2026); inspect and cite coding assistance as required by project.
+
+- Course-provided Project 2 starter (`baseline.py`, `reward.py`, requirements) retained verbatim. V1 SFT helper retained from prior ChatGPT-assisted code. New V2 scripts generated with OpenAI ChatGPT (December 4, 2026). Coding assistance is disclosed in accordance with the project requirements.
 - https://huggingface.co/docs/trl/v0.18.1/grpo_trainer — pinned TRL API and GRPO objective.
-- https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct — base configuration.
-- https://github.com/naumov-alex/reasoning — conceptual inspiration: checkpoint evaluation and reward audit; no code, weights or data copied.
-- https://github.com/towardtype1/grade-school-math — conceptual inspiration: SFT then GRPO and stable KL/learning rates; no code, weights or data copied.
+- https://huggingface.co/Qwen/Qwen
