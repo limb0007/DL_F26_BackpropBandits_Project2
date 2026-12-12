@@ -3,9 +3,11 @@
 **NYU Tandon | ECE-GY 7123 Deep Learning | Fall 2026 | Project 2**
 ## Project Summary
 
-This project looks at how supervised fine‑tuning (SFT) and Group Relative Policy Optimization (GRPO) can make Qwen2.5‑0.5B‑Instruct better at arithmetic reasoning, while keeping the number of trainable parameters to only one million.
+We explore using both supervised fine-tuning and Group Relative Policy Optimization to further improve Qwen2.5-0.5B-Instruct on arithmetic tasks — whilst restricting the number of parameters that are updated to just one million.
 
-The method uses Low‑Rank Adaptation (LoRA), structured arithmetic reasoning and reinforcement learning with rewards. Through a series of experiments, the validation accuracy grew from 46.67 % to 99.33 %.
+
+
+Low-Rank Adaptation, along with structured arithmetic reasoning and reward based reinforcement learning were used. Validation accuracy was successfully increased to 99.33% (from 46.67%) through a sequence of experiments.
 
 The final model, V3, achieved:
 
@@ -25,7 +27,7 @@ The final model, V3, achieved:
 
 The biggest boost came from reasoning supervision. After that, GRPO training kept the accuracy of the SFT checkpoint. The repository holds the training pipeline, experimental results, model checkpoints, figures and instructions to reproduce the submission.
 
-This repository documents our V1 through V3 experiments on the course arithmetic reasoning dataset using Qwen2.5-0.5B-Instruct. V3 is the chosen candidate. The repository keeps the checkpoint and the exact inference script unchanged.
+This repository documents Our V1/V2/V3 results of using Qwen2.5-0.5B-Instruct on course arithmetic reasoning data set. V3 is selected. Both model checkpoint and inference code remain the same.
 
 ## Results
 
@@ -39,23 +41,23 @@ This repository documents our V1 through V3 experiments on the course arithmetic
 | V3 SFT | 99.33% | 100% | 100% | 98% | — |
 | **V3 selected GRPO (step 50)** | **99.33%** | **100%** | **100%** | **98%** | **0.98888** |
 
-Public Kaggle scores are reported by teams; the private leaderboard remains unknown. V3's measured SFT-to-GRPO validation change was zero percentage points. V3 validation accuracy reached 298 out of 300. This does not mean perfect generalization. Repeated validation selection can make these scores look more optimistic.
+Public Kaggle scores are produced by teams. The private leaderboard is not revealed. V3 showed no change (in %pts) in SFT to GRPO validation performance. V3 achieved a validation score of 298/300. However, this does not indicate flawless generalisation. Multiple times validation can be re-run to produce apparently more favourable results.
 
 ## Final model
 
 - Base: `Qwen/Qwen2.5-0.5B-Instruct` (frozen).
 
-- LoRA rank 14, alpha 28, query/value projections, 946,176 trainable parameters (cap: 1 million).
+- LoRA (rank=14), alpha=28. Query and value projection layers. Trainable parameters: 946,176 (max 1M).
 
-- V3 initializes from the V2 exact-reward GRPO step-200 adapter.
+- Initialise V3 from V2 step-200 (exact reward) GRPO adapter.
 
-- SFT: 3 epochs, LR 5e-5, seed 42; original training questions with worked annotations and train-data weighting.
+- SFT: 3 passes. Learning rate = 5e-5. Seed=42. Original questions (with answers provided) used for training. Weighted train data.
 
-- GRPO: 150 total optimizer steps, group size 8, LR 5e-6, temperature 0.9, KL beta 0.02; checkpoints every 50 steps. Step 50 selected on validation.
+- GRPO: 150 optimisation steps. Batch size of 8. Learning rate = 5e-6. Temperature = 0.9. KL divergence coefficient = 0.02. Save models every 50 steps. Model chosen at step 50 (based on validation results).
 
-- Recorded GPU: Tesla T4. V3 SFT 425.68 s; V3 GRPO 820.99 s (training only, excluding evaluation and earlier stages).
+- GPU: Tesla T4. V3 SFT time: 425.68s. V3 GRPO time (just training – not including validation and prior phases): 820.99s.
 
-- Fixed expression-only prompt original answer parser, one greedy completion, at most 128 new tokens; no solver, answer retrieval, reranking or ensemble at inference.
+- Static prompt-only parser for original answers. Single (greedy) generated response. Max 128 new tokens. No solvers, answer collection, re-ranking or model ensembles used during inference.
 
 **Training-data interpretation:** V2 and V3 automatically create their own annotated versions of the initial training examples (provided by the course). Further mathematical problems and external data were not added. The tutor assured us that this was acceptable according to the rules for this project. Note that the automatic annotation process does not operate at inference time.
 ## Repository contents
